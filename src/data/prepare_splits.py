@@ -4,9 +4,9 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from sklearn.model_selection import train_test_split
 
-# Ajusta estas dos rutas con lo que te imprimió la Celda 1
+# Rutas exactas en tu Google Drive
 TRAIN_XML = "/content/drive/MyDrive/SemEval-2016ABSA Restaurants-Spanish_Train_Subtask1.xml"
-TEST_XML = "/content/drive/MyDrive/SemEval-2016ABSA Restaurants-Spanish_Test_Subtask1.xml"
+TEST_XML = "/content/drive/MyDrive/SP_REST_SB1_TEST.xml.gold"
 OUT_DIR = "data/processed"
 
 def parsear_xml_por_oracion(xml_path: str) -> list[dict]:
@@ -48,6 +48,14 @@ def parsear_xml_por_oracion(xml_path: str) -> list[dict]:
             })
     return oraciones
 
+def resumir_particion(nombre: str, datos: list[dict]):
+    total_ops = sum(len(x["opiniones"]) for x in datos)
+    null_ops = sum(1 for x in datos for op in x["opiniones"] if op["target"] == "NULL")
+    con_op = sum(1 for x in datos if len(x["opiniones"]) > 0)
+    print(f"\n--- {nombre} ---")
+    print(f"  Oraciones totales: {len(datos)} | Con opinión: {con_op} | Sin opinión: {len(datos) - con_op}")
+    print(f"  Tripletas totales: {total_ops} | Implícitas (NULL): {null_ops} ({null_ops/max(total_ops,1)*100:.1f}%)")
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     datos_train_raw = parsear_xml_por_oracion(TRAIN_XML)
@@ -68,7 +76,7 @@ def main():
     print(f"Oraciones en Train original: {len(datos_train_raw)} (duplicados eliminados: {duplicados})")
     print(f"Oraciones en Test oficial:   {len(datos_test)}")
 
-    # Etiqueta de estratificación (categoría + polaridad principal)
+    # Estratificación por categoría + polaridad principal
     etiquetas_estrato = [
         f"{x['opiniones'][0]['category']}__{x['opiniones'][0]['polarity']}"
         if x["opiniones"] else "SIN_OPINION"
@@ -85,7 +93,7 @@ def main():
         stratify=etiquetas_seguras
     )
 
-    # Verificar cero fuga de texto entre particiones
+    # Verificar cero fuga de texto entre train, val y test
     textos_train = {" ".join(x["texto"].lower().split()) for x in train_split}
     textos_val = {" ".join(x["texto"].lower().split()) for x in val_split}
     textos_test = {" ".join(x["texto"].lower().split()) for x in datos_test}
@@ -98,16 +106,13 @@ def main():
     categorias = sorted({op["category"] for item in train_split for op in item["opiniones"]})
     polaridades = sorted({op["polarity"] for item in train_split for op in item["opiniones"]})
 
-    for nombre, datos in [("TRAIN (80%)", train_split), ("VAL (20%)", val_split), ("TEST GOLD", datos_test)]:
-        total_ops = sum(len(x["opiniones"]) for x in datos)
-        null_ops = sum(1 for x in datos for op in x["opiniones"] if op["target"] == "NULL")
-        print(f"\n--- {nombre} ---")
-        print(f"  Oraciones: {len(datos)} | Tripletas: {total_ops} | Implícitas (NULL): {null_ops} ({null_ops/max(total_ops,1)*100:.1f}%)")
+    resumir_particion("TRAIN (80%)", train_split)
+    resumir_particion("VAL (20%)", val_split)
+    resumir_particion("TEST GOLD (Reservado)", datos_test)
 
     print(f"\nCategorías cerradas ({len(categorias)}): {categorias}")
     print(f"Polaridades cerradas ({len(polaridades)}): {polaridades}")
 
-    # Guardar JSONs congelados
     archivos = {
         "train_split.json": train_split,
         "val_split.json": val_split,
@@ -118,7 +123,7 @@ def main():
         with open(os.path.join(OUT_DIR, nombre_arch), "w", encoding="utf-8") as f:
             json.dump(contenido, f, ensure_ascii=False, indent=2)
 
-    print(f"\nArchivos guardados correctamente en {OUT_DIR}/")
+    print(f"\n¡Listo! Los 4 archivos congelados se guardaron en {OUT_DIR}/")
 
 if __name__ == "__main__":
     main()
