@@ -16,3 +16,7 @@ pip install -r requirements.txt
 python -m spacy download es_core_news_md
 python src/data/prepare_splits.py
 PYTHONPATH=. python src/models/baseline_rules.py
+
+!git add README.md requirements.txt
+!git commit -m "docs(repo): documentar estructura, reproducción y resultados del baseline para H3"
+!git push origin main
