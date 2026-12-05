@@ -226,3 +226,5 @@ checkpoints/
 *.pt
 *.bin
 *.safetensors
+
+checkpoints_local/
