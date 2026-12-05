@@ -1,0 +1,307 @@
+{
+  "Baseline Reglas (spaCy)": {
+    "runs": 1,
+    "precision": {
+      "mean": 0.474,
+      "std": 0.0
+    },
+    "recall": {
+      "mean": 0.0769,
+      "std": 0.0
+    },
+    "f1": {
+      "mean": 0.1324,
+      "std": 0.0
+    },
+    "f1_exp": {
+      "mean": 0.1816,
+      "std": 0.0
+    },
+    "f1_impl": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "h_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "total_pred": {
+      "mean": 173.0,
+      "std": 0.0
+    },
+    "by_polarity": {
+      "positive": {
+        "precision_mean": 0.52,
+        "recall_mean": 0.1046,
+        "f1_mean": 0.1741,
+        "f1_std": 0.0,
+        "support": 746
+      },
+      "negative": {
+        "precision_mean": 0.1739,
+        "recall_mean": 0.0147,
+        "f1_mean": 0.0271,
+        "f1_std": 0.0,
+        "support": 272
+      },
+      "neutral": {
+        "precision_mean": 0.0,
+        "recall_mean": 0.0,
+        "f1_mean": 0.0,
+        "f1_std": 0.0,
+        "support": 48
+      },
+      "conflict": {
+        "precision_mean": 0.0,
+        "recall_mean": 0.0,
+        "f1_mean": 0.0,
+        "f1_std": 0.0,
+        "support": 0
+      }
+    }
+  },
+  "BIO + Cat (RoBERTuito)": {
+    "runs": 3,
+    "precision": {
+      "mean": 0.4926,
+      "std": 0.0136
+    },
+    "recall": {
+      "mean": 0.2852,
+      "std": 0.0043
+    },
+    "f1": {
+      "mean": 0.3612,
+      "std": 0.0055
+    },
+    "f1_exp": {
+      "mean": 0.4513,
+      "std": 0.0074
+    },
+    "f1_impl": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "h_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "total_pred": {
+      "mean": 617.3333,
+      "std": 17.5024
+    },
+    "by_polarity": {
+      "positive": {
+        "precision_mean": 0.5067,
+        "recall_mean": 0.3968,
+        "f1_mean": 0.445,
+        "f1_std": 0.009,
+        "support": 746
+      },
+      "negative": {
+        "precision_mean": 0.2378,
+        "recall_mean": 0.0294,
+        "f1_mean": 0.0522,
+        "f1_std": 0.0164,
+        "support": 272
+      },
+      "neutral": {
+        "precision_mean": 0.0,
+        "recall_mean": 0.0,
+        "f1_mean": 0.0,
+        "f1_std": 0.0,
+        "support": 48
+      },
+      "conflict": {
+        "precision_mean": 0.0,
+        "recall_mean": 0.0,
+        "f1_mean": 0.0,
+        "f1_std": 0.0,
+        "support": 0
+      }
+    }
+  },
+  "BIO + Cat (BETO)": {
+    "runs": 3,
+    "precision": {
+      "mean": 0.6255,
+      "std": 0.0231
+    },
+    "recall": {
+      "mean": 0.3968,
+      "std": 0.0183
+    },
+    "f1": {
+      "mean": 0.4855,
+      "std": 0.0193
+    },
+    "f1_exp": {
+      "mean": 0.6015,
+      "std": 0.0233
+    },
+    "f1_impl": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "h_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "total_pred": {
+      "mean": 676.3333,
+      "std": 20.8407
+    },
+    "by_polarity": {
+      "positive": {
+        "precision_mean": 0.6683,
+        "recall_mean": 0.5,
+        "f1_mean": 0.5719,
+        "f1_std": 0.016,
+        "support": 746
+      },
+      "negative": {
+        "precision_mean": 0.4217,
+        "recall_mean": 0.1838,
+        "f1_mean": 0.2554,
+        "f1_std": 0.0458,
+        "support": 272
+      },
+      "neutral": {
+        "precision_mean": 0.0,
+        "recall_mean": 0.0,
+        "f1_mean": 0.0,
+        "f1_std": 0.0,
+        "support": 48
+      },
+      "conflict": {
+        "precision_mean": 0.0,
+        "recall_mean": 0.0,
+        "f1_mean": 0.0,
+        "f1_std": 0.0,
+        "support": 0
+      }
+    }
+  },
+  "Generativo JSON (Qwen2.5-3B Few-Shot)": {
+    "runs": 1,
+    "precision": {
+      "mean": 0.41,
+      "std": 0.0
+    },
+    "recall": {
+      "mean": 0.3696,
+      "std": 0.0
+    },
+    "f1": {
+      "mean": 0.3888,
+      "std": 0.0
+    },
+    "f1_exp": {
+      "mean": 0.4386,
+      "std": 0.0
+    },
+    "f1_impl": {
+      "mean": 0.2726,
+      "std": 0.0
+    },
+    "h_rate": {
+      "mean": 0.0893,
+      "std": 0.0
+    },
+    "total_pred": {
+      "mean": 963.0,
+      "std": 0.0
+    },
+    "by_polarity": {
+      "positive": {
+        "precision_mean": 0.5305,
+        "recall_mean": 0.4196,
+        "f1_mean": 0.4686,
+        "f1_std": 0.0,
+        "support": 746
+      },
+      "negative": {
+        "precision_mean": 0.3,
+        "recall_mean": 0.2757,
+        "f1_mean": 0.2874,
+        "f1_std": 0.0,
+        "support": 272
+      },
+      "neutral": {
+        "precision_mean": 0.0496,
+        "recall_mean": 0.125,
+        "f1_mean": 0.071,
+        "f1_std": 0.0,
+        "support": 48
+      },
+      "conflict": {
+        "precision_mean": 0.0,
+        "recall_mean": 0.0,
+        "f1_mean": 0.0,
+        "f1_std": 0.0,
+        "support": 0
+      }
+    }
+  },
+  "Generativo JSON (Qwen2.5-3B LoRA)": {
+    "runs": 2,
+    "precision": {
+      "mean": 0.6338,
+      "std": 0.0062
+    },
+    "recall": {
+      "mean": 0.4359,
+      "std": 0.2212
+    },
+    "f1": {
+      "mean": 0.498,
+      "std": 0.1544
+    },
+    "f1_exp": {
+      "mean": 0.5343,
+      "std": 0.125
+    },
+    "f1_impl": {
+      "mean": 0.4079,
+      "std": 0.2257
+    },
+    "h_rate": {
+      "mean": 0.0125,
+      "std": 0.0035
+    },
+    "total_pred": {
+      "mean": 637.5,
+      "std": 241.1234
+    },
+    "by_polarity": {
+      "positive": {
+        "precision_mean": 0.6773,
+        "recall_mean": 0.4909,
+        "f1_mean": 0.5565,
+        "f1_std": 0.1591,
+        "support": 746
+      },
+      "negative": {
+        "precision_mean": 0.5552,
+        "recall_mean": 0.3636,
+        "f1_mean": 0.4269,
+        "f1_std": 0.2009,
+        "support": 272
+      },
+      "neutral": {
+        "precision_mean": 0.2414,
+        "recall_mean": 0.194,
+        "f1_mean": 0.2119,
+        "f1_std": 0.2541,
+        "support": 48
+      },
+      "conflict": {
+        "precision_mean": 0.1814,
+        "recall_mean": 0.136,
+        "f1_mean": 0.16,
+        "f1_std": 0.2263,
+        "support": 0
+      }
+    }
+  }
+}

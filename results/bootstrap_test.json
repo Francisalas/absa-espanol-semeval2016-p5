@@ -1,0 +1,35 @@
+{
+  "Qwen_LoRA_seed123_vs_Qwen_FewShot": {
+    "f1_A": 0.6138,
+    "f1_B": 0.3888,
+    "diff_F1": 0.225,
+    "ci_95": [
+      0.1921,
+      0.2577
+    ],
+    "p_value": 0.0,
+    "significativo_alfa_005": true
+  },
+  "Qwen_LoRA_seed123_vs_Qwen_LoRA_seed42": {
+    "f1_A": 0.6138,
+    "f1_B": 0.3888,
+    "diff_F1": 0.225,
+    "ci_95": [
+      0.1896,
+      0.2641
+    ],
+    "p_value": 0.0,
+    "significativo_alfa_005": true
+  },
+  "Qwen_LoRA_seed42_vs_Qwen_FewShot": {
+    "f1_A": 0.3888,
+    "f1_B": 0.3888,
+    "diff_F1": 0.0,
+    "ci_95": [
+      -0.0389,
+      0.0371
+    ],
+    "p_value": 0.5035,
+    "significativo_alfa_005": false
+  }
+}

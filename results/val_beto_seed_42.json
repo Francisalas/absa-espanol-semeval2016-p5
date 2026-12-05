@@ -1,0 +1,35 @@
+{
+  "precision": 0.6369,
+  "recall": 0.4246,
+  "f1": 0.5095,
+  "f1_exp": 0.6096,
+  "f1_impl": 0.0,
+  "h_rate": 0.0,
+  "total_pred": 358,
+  "by_polarity": {
+    "positive": {
+      "precision": 0.6949,
+      "recall": 0.5438,
+      "f1": 0.6101,
+      "support": 377
+    },
+    "negative": {
+      "precision": 0.3651,
+      "recall": 0.1704,
+      "f1": 0.2323,
+      "support": 135
+    },
+    "neutral": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 25
+    },
+    "conflict": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    }
+  }
+}

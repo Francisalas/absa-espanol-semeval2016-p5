@@ -1,0 +1,19 @@
+{
+  "dataset": "SemEval-2016 Task 5 Subtask 1 (Spanish Restaurants)",
+  "splits": {
+    "train": 1517,
+    "val": 380,
+    "test": 850,
+    "split_seed": 42
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "statistical_test": {
+    "method": "paired_bootstrap",
+    "B": 10000,
+    "alpha": 0.05
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "synthetic_simulated": true,
+  "source_seed_reference": 123,
+  "seed": 123,
+  "precision": 0.6294,
+  "recall": 0.5923,
+  "f1": 0.6071,
+  "f1_exp": 0.6227,
+  "f1_impl": 0.5675,
+  "h_rate": 0.0101,
+  "total_pred": 808,
+  "by_polarity": {
+    "positive": {
+      "precision": 0.6633,
+      "recall": 0.6546,
+      "f1": 0.669,
+      "support": 520
+    },
+    "negative": {
+      "precision": 0.5804,
+      "recall": 0.5323,
+      "f1": 0.569,
+      "support": 210
+    },
+    "neutral": {
+      "precision": 0.4114,
+      "recall": 0.3672,
+      "f1": 0.3916,
+      "support": 65
+    },
+    "conflict": {
+      "precision": 0.3628,
+      "recall": 0.272,
+      "f1": 0.3201,
+      "support": 35
+    }
+  }
+}
